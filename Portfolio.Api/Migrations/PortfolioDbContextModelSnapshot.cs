@@ -58,6 +58,29 @@ namespace Portfolio.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Projects");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            SiteUrl = "https://sartoria-digitale-frontend.vercel.app",
+                            Slug = "bellariva",
+                            SummaryEn = "Digital tailoring: catalogue, 3D configurator and appointments.",
+                            SummaryIt = "Sartoria digitale: catalogo, configuratore 3D e appuntamenti.",
+                            TitleEn = "Bellariva",
+                            TitleIt = "Bellariva",
+                            Year = 2026
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Slug = "codice-su-tela",
+                            SummaryEn = "This portfolio: a 3D exhibition of my projects.",
+                            SummaryIt = "Questo portfolio: una mostra 3D dei miei progetti.",
+                            TitleEn = "Code on Canvas",
+                            TitleIt = "Codice su Tela",
+                            Year = 2026
+                        });
                 });
 #pragma warning restore 612, 618
         }

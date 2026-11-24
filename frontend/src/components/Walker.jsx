@@ -1,0 +1,64 @@
+import { useEffect, useRef } from 'react'
+import { useFrame, useThree } from '@react-three/fiber'
+
+const EYE_HEIGHT = 1.6   // altezza degli occhi, in metri
+const SPEED = 2.4        // velocità di camminata, metri al secondo
+
+export default function Walker({ target }) {
+  const { camera, gl } = useThree()
+  const look = useRef({ yaw: 0, pitch: 0, dragging: false, x: 0, y: 0 })
+
+  // 1) trascinare = girare la testa
+  useEffect(() => {
+    camera.rotation.order = 'YXZ'
+    const canvas = gl.domElement
+
+    const onDown = (e) => {
+      look.current.dragging = true
+      look.current.x = e.clientX
+      look.current.y = e.clientY
+    }
+    const onMove = (e) => {
+      const l = look.current
+      if (!l.dragging) return
+      l.yaw += (e.clientX - l.x) * 0.004
+      l.pitch = Math.max(-1, Math.min(1, l.pitch + (e.clientY - l.y) * 0.004))
+      l.x = e.clientX
+      l.y = e.clientY
+    }
+    const onUp = () => {
+      look.current.dragging = false
+    }
+
+    canvas.addEventListener('pointerdown', onDown)
+    window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointerup', onUp)
+    return () => {
+      canvas.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+    }
+  }, [camera, gl])
+
+  // 2) a ogni fotogramma: orienta la camera e avvicinala al punto di arrivo
+  useFrame((_, dt) => {
+    camera.rotation.set(look.current.pitch, look.current.yaw, 0)
+
+    const t = target.current
+    if (t) {
+      const dx = t.x - camera.position.x
+      const dz = t.z - camera.position.z
+      const dist = Math.hypot(dx, dz)
+      if (dist < 0.05) {
+        target.current = null
+      } else {
+        const step = Math.min(dist, SPEED * dt)
+        camera.position.x += (dx / dist) * step
+        camera.position.z += (dz / dist) * step
+      }
+    }
+    camera.position.y = EYE_HEIGHT
+  })
+
+  return null
+}

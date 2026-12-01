@@ -1,4 +1,4 @@
-import { Suspense, useRef } from 'react'
+import { Suspense, useRef, useState} from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Environment } from '@react-three/drei'
 import Painting from './components/Painting'
@@ -7,6 +7,7 @@ import Room from './components/Room'
 import Walker from './components/Walker'
 import Model from './components/Model'
 import { furniture } from './data/furniture'
+import ProjectPanel from './components/ProjectPanel'
 
 
 export default function App() {
@@ -20,7 +21,19 @@ export default function App() {
     }
   }
 
+    const [selected, setSelected] = useState(null)
+
+  const openProject = (project, position, rotationY) => {
+    walkTarget.current = {
+      x: position[0] + Math.sin(rotationY) * 2.3,
+      z: position[2] + Math.cos(rotationY) * 2.3,
+      yaw: rotationY,
+    }
+    setSelected(project)
+  }
+
   return (
+    <>
     <Canvas camera={{ position: [0, 1.6, 1.4], fov: 60 }}>
       <directionalLight position={[5, 5, 5]} intensity={1} />
 
@@ -34,7 +47,8 @@ export default function App() {
           <Painting
             key={p.id}
             project={p}
-              position={[(i - (projects.length - 1) / 2) * 2.2, 1.75, -5.99]}
+            position={[(i - (projects.length - 1) / 2) * 2.2, 1.75, -5.99]}
+            onSelect={openProject}
           />
         ))}
 
@@ -43,5 +57,7 @@ export default function App() {
 
       <Walker target={walkTarget}/>
     </Canvas>
+     <ProjectPanel project={selected} onClose={() => setSelected(null)} />
+    </>
   )
 }

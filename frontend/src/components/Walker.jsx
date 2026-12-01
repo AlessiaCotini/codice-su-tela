@@ -42,21 +42,34 @@ export default function Walker({ target }) {
 
   // 2) a ogni fotogramma: orienta la camera e avvicinala al punto di arrivo
   useFrame((_, dt) => {
-    camera.rotation.set(look.current.pitch, look.current.yaw, 0)
-
     const t = target.current
+    let arrived = true
+
     if (t) {
+      // 1) camminare verso il punto
       const dx = t.x - camera.position.x
       const dz = t.z - camera.position.z
       const dist = Math.hypot(dx, dz)
-      if (dist < 0.05) {
-        target.current = null
-      } else {
+      if (dist > 0.05) {
+        arrived = false
         const step = Math.min(dist, SPEED * dt)
         camera.position.x += (dx / dist) * step
         camera.position.z += (dz / dist) * step
       }
+
+      // 2) se il punto ha una direzione, girare dolcemente lo sguardo
+      if (t.yaw !== undefined) {
+        let diff = t.yaw - look.current.yaw
+        diff = Math.atan2(Math.sin(diff), Math.cos(diff))   // gira dalla parte più corta
+        look.current.yaw += diff * Math.min(1, dt * 4)
+        look.current.pitch += (0 - look.current.pitch) * Math.min(1, dt * 4)
+        if (Math.abs(diff) > 0.01) arrived = false
+      }
+
+      if (arrived) target.current = null
     }
+
+    camera.rotation.set(look.current.pitch, look.current.yaw, 0)
     camera.position.y = EYE_HEIGHT
   })
 

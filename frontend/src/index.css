@@ -18,3 +18,65 @@ body,
   font-family: system-ui, sans-serif;
   color: #3b2a1e;
 }
+
+.panel {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: min(360px, calc(100vw - 32px));
+  padding: 20px 22px;
+  background: #fbf7ef;
+  border: 1.5px solid #7a5636;
+  border-radius: 18px;
+  color: #3b2a1e;
+  font-family: system-ui, sans-serif;
+  box-shadow: 0 10px 30px rgba(36, 26, 18, 0.15);
+}
+
+.panel h2 {
+  margin: 8px 0 0;
+  font-size: 32px;
+  font-style: italic;
+}
+
+.panel-year {
+  margin: 0 0 12px;
+  color: #7a6a58;
+}
+
+.panel-back,
+.panel-link {
+  display: inline-block;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #2f4a3a;
+  background: #2f4a3a;
+  color: #fbf7ef;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.panel-back {
+  background: none;
+  color: #2f4a3a;
+}
+
+.panel-back:hover,
+.panel-link:hover {
+  background: #b6532f;
+  border-color: #b6532f;
+  color: #fbf7ef;
+}
+
+.panel-wip {
+  color: #b6532f;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .panel {
+    top: auto;
+    bottom: 16px;
+  }
+}

@@ -1,11 +1,12 @@
 import { Suspense, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { Environment, OrbitControls } from '@react-three/drei'
-import Fridge from './components/Fridge'
+import { Environment } from '@react-three/drei'
 import Painting from './components/Painting'
 import { useProjects } from './hooks/useProjects'
 import Room from './components/Room'
 import Walker from './components/Walker'
+import Model from './components/Model'
+import { furniture } from './data/furniture'
 
 
 export default function App() {
@@ -25,7 +26,9 @@ export default function App() {
 
       <Suspense fallback={null}>
         <Room onFloorClick={walkTo} />
-         <Fridge position={[6.55, 0, 5.62]} rotation={[0, Math.PI, 0]} />
+          {furniture.map((item, i) => (
+          <Model key={item.url + i} {...item} />
+        ))}
 
         {projects.map((p, i) => (
           <Painting

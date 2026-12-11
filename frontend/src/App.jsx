@@ -8,10 +8,13 @@ import Walker from './components/Walker'
 import Model from './components/Model'
 import { furniture } from './data/furniture'
 import ProjectPanel from './components/ProjectPanel'
-
+import Hud from './components/Hud'
+import { texts } from './data/texts'
 
 export default function App() {
-  const projects = useProjects('it')
+  const [lang, setLang] = useState('it')
+  const t = texts[lang]
+  const projects = useProjects(lang)
   const walkTarget = useRef(null)
 
   const walkTo = (point) => {
@@ -21,7 +24,8 @@ export default function App() {
     }
   }
 
-    const [selected, setSelected] = useState(null)
+     const [selectedId, setSelectedId] = useState(null)
+  const selected = projects.find((p) => p.id === selectedId) ?? null
 
   const openProject = (project, position, rotationY) => {
     walkTarget.current = {
@@ -29,7 +33,7 @@ export default function App() {
       z: position[2] + Math.cos(rotationY) * 2.3,
       yaw: rotationY,
     }
-    setSelected(project)
+    setSelectedId(project.id)
   }
 
   return (
@@ -57,7 +61,8 @@ export default function App() {
 
       <Walker target={walkTarget}/>
     </Canvas>
-     <ProjectPanel project={selected} onClose={() => setSelected(null)} />
+       <Hud lang={lang} t={t} onToggleLang={() => setLang(lang === 'it' ? 'en' : 'it')} />
+      <ProjectPanel project={selected} onClose={() => setSelectedId(null)} t={t} />
     </>
   )
 }

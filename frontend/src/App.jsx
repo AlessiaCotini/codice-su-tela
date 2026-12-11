@@ -10,6 +10,7 @@ import { furniture } from './data/furniture'
 import ProjectPanel from './components/ProjectPanel'
 import Hud from './components/Hud'
 import { texts } from './data/texts'
+import { paintingSpots } from './data/paintingSpots'
 
 export default function App() {
   const [lang, setLang] = useState('it')
@@ -47,14 +48,14 @@ export default function App() {
           <Model key={item.url + i} {...item} />
         ))}
 
-        {projects.map((p, i) => (
-          <Painting
-            key={p.id}
-            project={p}
-            position={[(i - (projects.length - 1) / 2) * 2.2, 1.75, -5.99]}
-            onSelect={openProject}
-          />
-        ))}
+        {paintingSpots.map((spot, i) => {
+          const p = projects[i]
+          return p ? (
+            <Painting key={p.id} project={p} image={`/paintings/${p.slug}.jpg`} {...spot} onSelect={openProject} />
+          ) : (
+            <Painting key={'wip-' + i} project={{ title: t.nextWork }} image="/paintings/wip.jpg" {...spot} />
+          )
+        })}
 
         <Environment preset="apartment" environmentIntensity={0.6} />
       </Suspense>

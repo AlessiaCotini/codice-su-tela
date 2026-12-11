@@ -6,6 +6,7 @@ export const texts = {
     back : 'torna indietro',
     open : 'apri il sito', 
     wip : 'opera in lavorazione...',
+    nextWork: 'prossimo progetto',
  },
  en: {
     title1: 'Code',
@@ -14,5 +15,6 @@ export const texts = {
     back: 'back',
     open: 'open the site ↗',
     wip: 'work in progress...',
+    nextWork : 'next project',
   },
 } 

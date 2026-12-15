@@ -1,6 +1,6 @@
 import { Suspense, useRef, useState} from 'react'
 import { Canvas } from '@react-three/fiber'
-import { Environment, ContactShadows } from '@react-three/drei'
+import { Environment, ContactShadows, Loader } from '@react-three/drei'
 import Painting from './components/Painting'
 import { useProjects } from './hooks/useProjects'
 import Room from './components/Room'
@@ -85,7 +85,10 @@ export default function App() {
 
       <Walker target={walkTarget}/>
     </Canvas>
-       <Hud lang={lang} t={t} onToggleLang={() => setLang(lang === 'it' ? 'en' : 'it')} />
+
+      <Loader />
+      <Hud lang={lang} t={t} onToggleLang={() => setLang(lang === 'it' ? 'en' : 'it')} showHint={!selected} />
+
       <ProjectPanel project={selected} onClose={() => setSelectedId(null)} t={t} />
     </>
   )

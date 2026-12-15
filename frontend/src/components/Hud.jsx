@@ -1,4 +1,4 @@
-export default function Hud({ lang, t, onToggleLang }) {
+export default function Hud({ lang, t, onToggleLang, showHint }) {
   return (
     <>
       <header className="hud">
@@ -9,7 +9,7 @@ export default function Hud({ lang, t, onToggleLang }) {
           {lang === 'it' ? 'EN' : 'IT'}
         </button>
       </header>
-      <p className="hud-hint">{t.hint}</p>
+      {showHint && <p className="hud-hint">{t.hint}</p>}
     </>
   )
 }

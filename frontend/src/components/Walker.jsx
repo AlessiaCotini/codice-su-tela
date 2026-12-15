@@ -5,10 +5,18 @@ const EYE_HEIGHT = 1.6   // altezza degli occhi, in metri
 const SPEED = 2.4        // velocità di camminata, metri al secondo
 
 export default function Walker({ target }) {
-  const { camera, gl } = useThree()
+  const { camera, gl, size } = useThree()
   const look = useRef({ yaw: 0, pitch: 0, dragging: false, x: 0, y: 0 })
+  
+  
+  // schermo in verticale: allarga la visuale
+  useEffect(() => {
+    camera.fov = size.width < size.height ? 80 : 60
+    camera.updateProjectionMatrix()
+  }, [camera, size])
 
-  // 1) trascinare = girare la testa
+
+  // trascinare = girare la testa
   useEffect(() => {
     camera.rotation.order = 'YXZ'
     const canvas = gl.domElement

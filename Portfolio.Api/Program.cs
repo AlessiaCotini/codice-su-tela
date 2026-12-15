@@ -8,7 +8,10 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<PortfolioDbContext>(options => options.UseNpgsql(builder.Configuration.GetConnectionString("Portfolio")));
+builder.Services.AddDbContext<PortfolioDbContext>(options =>
+    options.UseNpgsql(
+        builder.Configuration.GetConnectionString("Portfolio"),
+        npgsql => npgsql.EnableRetryOnFailure()));
 
 // l'indirizzo del frontend: online arriva dalla configurazione, in locale è questo
 var frontendUrl = builder.Configuration["FrontendUrl"] ?? "http://localhost:5174";

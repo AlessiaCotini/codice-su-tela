@@ -78,7 +78,8 @@ export default function App() {
           onSelect={openProject}
         />
 
-        <Environment preset="apartment" environmentIntensity={0.6} />
+        
+         <Environment files="/hdr/lebombo_1k.hdr" environmentIntensity={0.6} />
          <ContactShadows position={[0, 0.01, 0]} scale={[16, 12]} far={1.5} resolution={1024} blur={2.5} opacity={0.45} frames={1} />
       
       </Suspense>

@@ -10,10 +10,13 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<PortfolioDbContext>(options => options.UseNpgsql(builder.Configuration.GetConnectionString("Portfolio")));
 
+// l'indirizzo del frontend: online arriva dalla configurazione, in locale è questo
+var frontendUrl = builder.Configuration["FrontendUrl"] ?? "http://localhost:5174";
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("Frontend", policy =>
-        policy.WithOrigins("http://localhost:5174")
+        policy.WithOrigins(frontendUrl)
               .WithMethods("GET"));
 });
 

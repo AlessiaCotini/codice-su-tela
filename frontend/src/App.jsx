@@ -1,6 +1,6 @@
 import { Suspense, useRef, useState} from 'react'
 import { Canvas } from '@react-three/fiber'
-import { Environment } from '@react-three/drei'
+import { Environment, ContactShadows } from '@react-three/drei'
 import Painting from './components/Painting'
 import { useProjects } from './hooks/useProjects'
 import Room from './components/Room'
@@ -25,8 +25,18 @@ export default function App() {
     }
   }
 
-     const [selectedId, setSelectedId] = useState(null)
-  const selected = projects.find((p) => p.id === selectedId) ?? null
+  const [selectedId, setSelectedId] = useState(null)
+  
+  const about = {
+    id: 'about',
+    title: t.aboutTitle,
+    summary: t.aboutText,
+    links: [
+      { label: 'LinkedIn ↗', url: 'https://www.linkedin.com/in/alessia-cotini' },
+      { label: 'GitHub ↗', url: 'https://github.com/AlessiaCotini' },
+    ],
+  }
+  const selected = selectedId === 'about' ? about : projects.find((p) => p.id === selectedId) ?? null
 
   const openProject = (project, position, rotationY) => {
     walkTarget.current = {
@@ -42,6 +52,8 @@ export default function App() {
     <Canvas camera={{ position: [0, 1.6, 1.4], fov: 60 }}>
       <directionalLight position={[5, 5, 5]} intensity={1} />
 
+      <hemisphereLight args={['#fff6e8', '#e8dcc8', 0.6]} />
+
       <Suspense fallback={null}>
         <Room onFloorClick={walkTo} />
           {furniture.map((item, i) => (
@@ -53,11 +65,22 @@ export default function App() {
           return p ? (
             <Painting key={p.id} project={p} image={`/paintings/${p.slug}.jpg`} {...spot} onSelect={openProject} />
           ) : (
-            <Painting key={'wip-' + i} project={{ title: t.nextWork }} image="/paintings/wip.jpg" {...spot} />
+            <Painting key={'wip-' + i} project={{ title: t.nextWork }} image= {spot.emptyImage} {...spot} />
           )
         })}
 
+        <Painting
+          project={about}
+          image="/paintings/about.jpg"
+          position={[-7.99, 1.75, -1]}
+          rotation={[0, Math.PI / 2, 0]}
+          scale={1.1}
+          onSelect={openProject}
+        />
+
         <Environment preset="apartment" environmentIntensity={0.6} />
+         <ContactShadows position={[0, 0.01, 0]} scale={[16, 12]} far={1.5} resolution={1024} blur={2.5} opacity={0.45} frames={1} />
+      
       </Suspense>
 
       <Walker target={walkTarget}/>

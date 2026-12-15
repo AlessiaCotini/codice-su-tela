@@ -138,3 +138,9 @@ body,
   color: #3b2a1e;
   text-align: center;
 }
+
+.panel-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

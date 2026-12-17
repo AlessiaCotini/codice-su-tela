@@ -131,6 +131,24 @@ namespace Portfolio.Api.Migrations
                             TitleEn = "Code on Canvas",
                             TitleIt = "Codice su Tela",
                             Year = 2026
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ChallengeEn = "Balancing what the client asked for with what I believed would work better.",
+                            ChallengeIt = "Conciliare le richieste del cliente con quello che, secondo me, era più funzionale.",
+                            DescriptionEn = "An eco-friendly shop needed a website to be found and to present its products. I handled the whole job for a real client: Figma mockup, hand-drawn logo and development.",
+                            DescriptionIt = "Un negozio ecosostenibile aveva bisogno di un sito per farsi trovare e raccontare i suoi prodotti. Ho seguito tutto il lavoro per un cliente reale: mockup in Figma, logo disegnato a mano e sviluppo.",
+                            FeaturesEn = new[] { "Products grouped by category", "Email contact form and WhatsApp button", "Shop location with Google Maps", "Cookie banner and legal pages" },
+                            FeaturesIt = new[] { "Prodotti divisi per categoria", "Modulo di contatto via email e pulsante WhatsApp", "Mappa del negozio con Google Maps", "Cookie banner e pagine legali" },
+                            SiteUrl = "https://www.ecobiofficial.it",
+                            Slug = "ecobio",
+                            SummaryEn = "The website of a refill soap shop in Rome.",
+                            SummaryIt = "Il sito di un negozio di saponi alla spina a Roma.",
+                            Tech = new[] { "React", "Vite", "Bootstrap", "React Router", "EmailJS", "Figma" },
+                            TitleEn = "Ecobio",
+                            TitleIt = "Ecobio",
+                            Year = 2026
                         });
                 });
 #pragma warning restore 612, 618

@@ -75,7 +75,40 @@ public class PortfolioDbContext : DbContext
                 SiteUrl = null,
                 RepoUrl = "https://github.com/AlessiaCotini/codice-su-tela",
                 ApiRepoUrl = null
+            },
+            new Project
+            {
+                Id = 3,
+                Slug = "ecobio",
+                TitleIt = "Ecobio",
+                TitleEn = "Ecobio",
+                SummaryIt = "Il sito di un negozio di saponi alla spina a Roma.",
+                SummaryEn = "The website of a refill soap shop in Rome.",
+                Year = 2026,
+                DescriptionIt = "Un negozio ecosostenibile aveva bisogno di un sito per farsi trovare e raccontare i suoi prodotti. Ho seguito tutto il lavoro per un cliente reale: mockup in Figma, logo disegnato a mano e sviluppo.",
+                DescriptionEn = "An eco-friendly shop needed a website to be found and to present its products. I handled the whole job for a real client: Figma mockup, hand-drawn logo and development.",
+                FeaturesIt =
+                [
+                    "Prodotti divisi per categoria",
+                    "Modulo di contatto via email e pulsante WhatsApp",
+                    "Mappa del negozio con Google Maps",
+                    "Cookie banner e pagine legali"
+                ],
+                FeaturesEn =
+                [
+                    "Products grouped by category",
+                    "Email contact form and WhatsApp button",
+                    "Shop location with Google Maps",
+                    "Cookie banner and legal pages"
+                ],
+                ChallengeIt = "Conciliare le richieste del cliente con quello che, secondo me, era più funzionale.",
+                ChallengeEn = "Balancing what the client asked for with what I believed would work better.",
+                Tech = ["React", "Vite", "Bootstrap", "React Router", "EmailJS", "Figma"],
+                SiteUrl = "https://www.ecobiofficial.it",
+                RepoUrl = null,
+                ApiRepoUrl = null
             }
         );
     }
 }
+

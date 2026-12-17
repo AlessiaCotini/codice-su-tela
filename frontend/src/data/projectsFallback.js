@@ -57,7 +57,33 @@ export const projectsFallback = {
       siteUrl: null,
       repoUrl: "https://github.com/AlessiaCotini/codice-su-tela",
       apiRepoUrl: null
-    }
+    },
+    {
+      id: 3,
+      slug: "ecobio",
+      title: "Ecobio",
+      summary: "Il sito di un negozio di saponi alla spina a Roma.",
+      year: 2026,
+      description: "Un negozio ecosostenibile aveva bisogno di un sito per farsi trovare e raccontare i suoi prodotti. Ho seguito tutto il lavoro per un cliente reale: mockup in Figma, logo disegnato a mano e sviluppo.",
+      features: [
+        "Prodotti divisi per categoria",
+        "Modulo di contatto via email e pulsante WhatsApp",
+        "Mappa del negozio con Google Maps",
+        "Cookie banner e pagine legali",
+      ],
+      challenge: "Conciliare le richieste del cliente con quello che, secondo me, era più funzionale.",
+      tech: [
+        "React",
+        "Vite",
+        "Bootstrap",
+        "React Router",
+        "EmailJS",
+        "Figma",
+      ],
+      siteUrl: "https://www.ecobiofficial.it",
+      repoUrl: null,
+      apiRepoUrl: null,
+    },
   ],
   en: [
     {
@@ -115,6 +141,32 @@ export const projectsFallback = {
       siteUrl: null,
       repoUrl: "https://github.com/AlessiaCotini/codice-su-tela",
       apiRepoUrl: null
-    }
+    },
+    {
+      id: 3,
+      slug: "ecobio",
+      title: "Ecobio",
+      summary: "The website of a refill soap shop in Rome.",
+      year: 2026,
+      description: "An eco-friendly shop needed a website to be found and to present its products. I handled the whole job for a real client: Figma mockup, hand-drawn logo and development.",
+      features: [
+        "Products grouped by category",
+        "Email contact form and WhatsApp button",
+        "Shop location with Google Maps",
+        "Cookie banner and legal pages",
+      ],
+      challenge: "Balancing what the client asked for with what I believed would work better.",
+      tech: [
+        "React",
+        "Vite",
+        "Bootstrap",
+        "React Router",
+        "EmailJS",
+        "Figma",
+      ],
+      siteUrl: "https://www.ecobiofficial.it",
+      repoUrl: null,
+      apiRepoUrl: null,
+    },
   ],
 }

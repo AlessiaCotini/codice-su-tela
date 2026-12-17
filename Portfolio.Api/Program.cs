@@ -48,10 +48,36 @@ app.MapGet("api/projects/{slug}", async (string slug, PortfolioDbContext db, str
     return project is null ? Results.NotFound() : Results.Ok(toDto(project, lang));
 });
 
-ProjectDto toDto(Project p, string lang) =>
-lang == "en"
-? new ProjectDto(p.Id, p.Slug, p.TitleEn, p.SummaryEn, p.Year, p.SiteUrl)
-: new ProjectDto(p.Id, p.Slug, p.TitleIt, p.SummaryIt, p.Year, p.SiteUrl);
+ProjectDto toDto(Project p, string lang)
+{
+    var en = lang == "en";
+    return new ProjectDto(
+        p.Id,
+        p.Slug,
+        en ? p.TitleEn : p.TitleIt,
+        en ? p.SummaryEn : p.SummaryIt,
+        p.Year,
+        en ? p.DescriptionEn : p.DescriptionIt,
+        en ? p.FeaturesEn : p.FeaturesIt,
+        en ? p.ChallengeEn : p.ChallengeIt,
+        p.Tech,
+        p.SiteUrl,
+        p.RepoUrl,
+        p.ApiRepoUrl);
+}
 
 app.Run();
-record ProjectDto(int Id, string Slug, string Title, string Summary, int Year, string? SiteUrl);
+
+record ProjectDto(
+    int Id,
+    string Slug,
+    string Title,
+    string Summary,
+    int Year,
+    string Description,
+    string[] Features,
+    string Challenge,
+    string[] Tech,
+    string? SiteUrl,
+    string? RepoUrl,
+    string? ApiRepoUrl);

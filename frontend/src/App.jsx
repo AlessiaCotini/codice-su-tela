@@ -11,6 +11,7 @@ import ProjectPanel from './components/ProjectPanel'
 import Hud from './components/Hud'
 import Welcome from './components/Welcome'
 import { texts } from './data/texts'
+import { profile } from './data/profile'
 import { paintingSpots } from './data/paintingSpots'
 import AboutPanel from './components/AboutPanel'
 import PaintingBoundary from './components/PaintingBoundary'
@@ -35,7 +36,7 @@ export default function App() {
 
   const [selectedId, setSelectedId] = useState(null)
   
-  const about = { id: 'about', title: t.aboutTitle }
+  const about = { id: 'about', title: profile.name }
   const selected = projects.find((p) => p.id === selectedId)
 
   const openProject = (project, position, rotationY) => {
@@ -78,9 +79,9 @@ export default function App() {
           return (
             <PaintingBoundary key={p ? p.id : 'wip-' + i}>
               {p ? (
-                <Painting project={p} image={`/paintings/${p.slug}.jpg`} {...spot} onSelect={openProject} />
+                <Painting project={p} kind={t.project} image={`/paintings/${p.slug}.jpg`} {...spot} onSelect={openProject} />
               ) : (
-                <Painting project={{ title: t.nextWork }} image={spot.emptyImage} {...spot} />
+                <Painting project={{ title: t.nextWork }} kind={t.comingSoon} image={spot.emptyImage} {...spot} />
               )}
             </PaintingBoundary>
           )
@@ -88,6 +89,7 @@ export default function App() {
 
         <Painting
           project={about}
+          kind={t.aboutTitle}
           image="/paintings/about.jpg"
           {...aboutSpot}
           onSelect={() => openAbout()}

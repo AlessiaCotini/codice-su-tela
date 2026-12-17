@@ -1,16 +1,15 @@
 import { useMemo, useRef, useEffect } from 'react'
-import { useFrame } from '@react-three/fiber'                       // NUOVO
+import { useFrame } from '@react-three/fiber'
 import { MeshStandardMaterial, SRGBColorSpace } from 'three'
 import { Text, useGLTF, useTexture } from '@react-three/drei'
 
-export default function Painting({ project, image, position, rotation = [0, 0, 0], scale = 1, onSelect }) {
+export default function Painting({ project, kind, image, position, rotation = [0, 0, 0], scale = 1, onSelect }) {
   const { scene } = useGLTF('/models/frame.glb')
   const texture = useTexture(image)
 
-  const lift = useRef()     // NUOVO: il gruppo che si stacca dal muro
-  const label = useRef()    // NUOVO: il testo della targhetta
-  const glow = useRef(0)    // NUOVO: il "bagliore", da 0 (lontano) a 1 (vicino)
-   const spot = useRef()     // il faretto
+  const lift = useRef()
+  const glow = useRef(0)
+  const spot = useRef()     // il faretto
   const aim = useRef()      // il punto invisibile dove punta
 
   useEffect(() => {
@@ -28,7 +27,7 @@ export default function Painting({ project, image, position, rotation = [0, 0, 0
       if (obj.name === 'PaintingCanvas') {
         obj.material = new MeshStandardMaterial({ map: texture, roughness: 0.85 })
       }
-      if (obj.name === 'LampGlow') {                                // NUOVO
+      if (obj.name === 'LampGlow') {
         obj.material = obj.material.clone()                         // ogni quadro la sua lampada
         lampMaterial = obj.material
       }
@@ -46,7 +45,6 @@ export default function Painting({ project, image, position, rotation = [0, 0, 0
 
     if (lamp) lamp.emissiveIntensity = 0.1 + g * 4                  // la lampada si accende
     if (lift.current) lift.current.position.z = g * 0.06            // il quadro si stacca di 6 cm
-    if (label.current) label.current.fillOpacity = 0.3 + g * 0.7    // la targhetta si legge bene
     if (spot.current) spot.current.intensity = g * 6 
   })
 
@@ -65,9 +63,13 @@ export default function Painting({ project, image, position, rotation = [0, 0, 0
       onPointerOver={() => (document.body.style.cursor = 'pointer')}
       onPointerOut={() => (document.body.style.cursor = 'auto')}
     >
-      <group ref={lift}>                                            {/* NUOVO */}
+      <group ref={lift}>
         <primitive object={model} />
-        <Text ref={label} position={[0.68, -0.51, 0.01]} fontSize={0.045} maxWidth={0.26} color="#3b2a1e">
+        {/* targhetta: che cos'è, e come si chiama */}
+        <Text position={[0.58, -0.315, 0.014]} anchorX="left" anchorY="top" fontSize={0.034} letterSpacing={0.08} color="#b6532f">
+          {kind.toUpperCase()}
+        </Text>
+        <Text position={[0.58, -0.363, 0.014]} anchorX="left" anchorY="top" fontSize={0.062} color="#3b2a1e">
           {project.title}
         </Text>
         <spotLight

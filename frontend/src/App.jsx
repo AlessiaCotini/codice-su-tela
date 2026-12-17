@@ -12,6 +12,7 @@ import Hud from './components/Hud'
 import { texts } from './data/texts'
 import { paintingSpots } from './data/paintingSpots'
 import AboutPanel from './components/AboutPanel'
+import PaintingBoundary from './components/PaintingBoundary'
 
 export default function App() {
   const [lang, setLang] = useState('it')
@@ -53,12 +54,16 @@ export default function App() {
           <Model key={item.url + i} {...item} />
         ))}
 
-        {paintingSpots.map((spot, i) => {
+         {paintingSpots.map((spot, i) => {
           const p = projects[i]
-          return p ? (
-            <Painting key={p.id} project={p} image={`/paintings/${p.slug}.jpg`} {...spot} onSelect={openProject} />
-          ) : (
-            <Painting key={'wip-' + i} project={{ title: t.nextWork }} image= {spot.emptyImage} {...spot} />
+          return (
+            <PaintingBoundary key={p ? p.id : 'wip-' + i}>
+              {p ? (
+                <Painting project={p} image={`/paintings/${p.slug}.jpg`} {...spot} onSelect={openProject} />
+              ) : (
+                <Painting project={{ title: t.nextWork }} image={spot.emptyImage} {...spot} />
+              )}
+            </PaintingBoundary>
           )
         })}
 

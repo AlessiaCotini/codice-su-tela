@@ -206,3 +206,50 @@ body {
 .panel h3+p {
   margin-top: 0;
 }
+
+/* ---------- benvenuto ---------- */
+.welcome {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(36, 26, 18, 0.45);
+}
+
+.welcome-card {
+  width: min(480px, 100%);
+  padding: 32px;
+  background: #fbf7ef;
+  border-radius: 18px;
+  color: #3b2a1e;
+  font-family: 'Work Sans', sans-serif;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.welcome-card h1 {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 40px;
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.welcome-role {
+  margin: 8px 0 20px;
+  color: #b6532f;
+}
+
+.welcome-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+/* titolo e lingua restano sopra il velo */
+.hud {
+  z-index: 1;
+}

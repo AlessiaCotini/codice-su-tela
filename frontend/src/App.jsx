@@ -9,12 +9,17 @@ import Model from './components/Model'
 import { furniture } from './data/furniture'
 import ProjectPanel from './components/ProjectPanel'
 import Hud from './components/Hud'
+import Welcome from './components/Welcome'
 import { texts } from './data/texts'
 import { paintingSpots } from './data/paintingSpots'
 import AboutPanel from './components/AboutPanel'
 import PaintingBoundary from './components/PaintingBoundary'
 
+// dove sta il quadro "Chi sono"
+const aboutSpot = { position: [-7.99, 1.75, -1], rotation: [0, Math.PI / 2, 0], scale: 1.1 }
+
 export default function App() {
+  const [entered, setEntered] = useState(false)
   const [lang, setLang] = useState('it')
   const t = texts[lang]
   const projects = useProjects(lang)
@@ -39,6 +44,11 @@ export default function App() {
       yaw: rotationY,
     }
     setSelectedId(project.id)
+  }
+
+  const openAbout = () => {
+    setEntered(true)
+    openProject(about, aboutSpot.position, aboutSpot.rotation[1])
   }
 
   return (
@@ -70,9 +80,7 @@ export default function App() {
         <Painting
           project={about}
           image="/paintings/about.jpg"
-          position={[-7.99, 1.75, -1]}
-          rotation={[0, Math.PI / 2, 0]}
-          scale={1.1}
+          {...aboutSpot}
           onSelect={openProject}
         />
 
@@ -87,10 +95,11 @@ export default function App() {
 
       <Loader />
      
-      <Hud lang={lang} t={t} onToggleLang={() => setLang(lang === 'it' ? 'en' : 'it')} showHint={!selectedId} />
+      <Hud lang={lang} t={t} onToggleLang={() => setLang(lang === 'it' ? 'en' : 'it')} showHint={entered && !selectedId} />
 
       <ProjectPanel project={selected} onClose={() => setSelectedId(null)} t={t} />
       {selectedId === 'about' && <AboutPanel onClose={() => setSelectedId(null)} t={t} />}
+      {!entered && <Welcome t={t} onEnter={() => setEntered(true)} onAbout={openAbout} />}
       </>
   )
 }

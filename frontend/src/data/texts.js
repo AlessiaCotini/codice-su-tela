@@ -7,6 +7,8 @@ export const texts = {
     open : 'Apri il sito', 
     wip : 'Opera in lavorazione...',
     nextWork: 'Prossimo progetto',
+        welcomeText: 'Questa è la mia mostra. I quadri li ho dipinti io, e dietro ci sono i miei progetti: avvicinati e clicca per scoprirli.',
+    enter: 'Entra nella mostra',
     aboutTitle: 'Chi sono',
      aboutRole: 'Junior Full Stack Developer · Roma',
     aboutText: [
@@ -36,6 +38,8 @@ export const texts = {
     open: 'Open the site',
     wip: 'Work in progress...',
     nextWork : 'Next project',
+        welcomeText: 'This is my exhibition. I painted the pictures, and behind them are my projects: walk up and click to discover them.',
+    enter: 'Enter the exhibition',
     aboutTitle: 'About me',
      aboutRole: 'Junior Full Stack Developer · Rome, Italy',
     aboutText: [

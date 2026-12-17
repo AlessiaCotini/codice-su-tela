@@ -1,8 +1,16 @@
+import { useEffect, useRef } from 'react'
 import { profile } from '../data/profile'
 
-export default function AboutPanel({ onClose, t }) {
+export default function AboutPanel({ onClose, showContacts, t }) {
+  const panel = useRef(null)
+
+  // da "Contatti" scende in fondo alla scheda, da "Chi sono" torna in cima
+  useEffect(() => {
+    panel.current.scrollTop = showContacts ? panel.current.scrollHeight : 0
+  }, [showContacts])
+
   return (
-    <aside className="panel">
+    <aside className="panel" ref={panel}>
       <button className="panel-back" onClick={onClose}>
         {t.back}
       </button>

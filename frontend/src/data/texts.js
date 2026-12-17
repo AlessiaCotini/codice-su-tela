@@ -9,6 +9,7 @@ export const texts = {
     nextWork: 'Prossimo progetto',
         welcomeText: 'Questa è la mia mostra. I quadri li ho dipinti io, e dietro ci sono i miei progetti: avvicinati e clicca per scoprirli.',
     enter: 'Entra nella mostra',
+        projects: 'Progetti',
     aboutTitle: 'Chi sono',
      aboutRole: 'Junior Full Stack Developer · Roma',
     aboutText: [
@@ -41,6 +42,7 @@ export const texts = {
         welcomeText: 'This is my exhibition. I painted the pictures, and behind them are my projects: walk up and click to discover them.',
     enter: 'Enter the exhibition',
     aboutTitle: 'About me',
+        projects: 'Projects',
      aboutRole: 'Junior Full Stack Developer · Rome, Italy',
     aboutText: [
       'I build complete web applications, from database to interface, with Java, Spring Boot and React. I trained on Epicode\'s 980-hour Full Stack master\'s, which I finished with Bellariva, the platform you can find in this room.',

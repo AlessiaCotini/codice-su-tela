@@ -20,6 +20,7 @@ const aboutSpot = { position: [-7.99, 1.75, -1], rotation: [0, Math.PI / 2, 0], 
 
 export default function App() {
   const [entered, setEntered] = useState(false)
+  const [showContacts, setShowContacts] = useState(false)
   const [lang, setLang] = useState('it')
   const t = texts[lang]
   const projects = useProjects(lang)
@@ -46,8 +47,16 @@ export default function App() {
     setSelectedId(project.id)
   }
 
-  const openAbout = () => {
+  // dal menù: il progetto i è appeso al chiodo i
+  const openFromMenu = (project, i) => {
+    const spot = paintingSpots[i]
     setEntered(true)
+    openProject(project, spot.position, spot.rotation?.[1] ?? 0)
+  }
+
+  const openAbout = (contacts = false) => {
+    setEntered(true)
+    setShowContacts(contacts)
     openProject(about, aboutSpot.position, aboutSpot.rotation[1])
   }
 
@@ -81,7 +90,7 @@ export default function App() {
           project={about}
           image="/paintings/about.jpg"
           {...aboutSpot}
-          onSelect={openProject}
+          onSelect={() => openAbout()}
         />
 
         
@@ -95,11 +104,20 @@ export default function App() {
 
       <Loader />
      
-      <Hud lang={lang} t={t} onToggleLang={() => setLang(lang === 'it' ? 'en' : 'it')} showHint={entered && !selectedId} />
+      <Hud
+        lang={lang}
+        t={t}
+        projects={projects}
+        onToggleLang={() => setLang(lang === 'it' ? 'en' : 'it')}
+        onProject={openFromMenu}
+        onAbout={() => openAbout()}
+        onContacts={() => openAbout(true)}
+        showHint={entered && !selectedId}
+      />
 
       <ProjectPanel project={selected} onClose={() => setSelectedId(null)} t={t} />
-      {selectedId === 'about' && <AboutPanel onClose={() => setSelectedId(null)} t={t} />}
-      {!entered && <Welcome t={t} onEnter={() => setEntered(true)} onAbout={openAbout} />}
+      {selectedId === 'about' && <AboutPanel showContacts={showContacts} onClose={() => setSelectedId(null)} t={t} />}
+      {!entered && <Welcome t={t} onEnter={() => setEntered(true)} onAbout={() => openAbout()} />}
       </>
   )
 }

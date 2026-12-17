@@ -197,3 +197,12 @@ body {
     max-height: 65dvh;
   }
 }
+
+/* ---------- Chi sono ---------- */
+.panel p a {
+  color: #2f4a3a;
+}
+
+.panel h3+p {
+  margin-top: 0;
+}

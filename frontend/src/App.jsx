@@ -11,6 +11,7 @@ import ProjectPanel from './components/ProjectPanel'
 import Hud from './components/Hud'
 import { texts } from './data/texts'
 import { paintingSpots } from './data/paintingSpots'
+import AboutPanel from './components/AboutPanel'
 
 export default function App() {
   const [lang, setLang] = useState('it')
@@ -27,16 +28,8 @@ export default function App() {
 
   const [selectedId, setSelectedId] = useState(null)
   
-  const about = {
-    id: 'about',
-    title: t.aboutTitle,
-    summary: t.aboutText,
-    links: [
-      { label: 'LinkedIn ↗', url: 'https://www.linkedin.com/in/alessia-cotini' },
-      { label: 'GitHub ↗', url: 'https://github.com/AlessiaCotini' },
-    ],
-  }
-  const selected = selectedId === 'about' ? about : projects.find((p) => p.id === selectedId) ?? null
+  const about = { id: 'about', title: t.aboutTitle }
+  const selected = projects.find((p) => p.id === selectedId)
 
   const openProject = (project, position, rotationY) => {
     walkTarget.current = {
@@ -88,9 +81,11 @@ export default function App() {
     </Canvas>
 
       <Loader />
-      <Hud lang={lang} t={t} onToggleLang={() => setLang(lang === 'it' ? 'en' : 'it')} showHint={!selected} />
+     
+      <Hud lang={lang} t={t} onToggleLang={() => setLang(lang === 'it' ? 'en' : 'it')} showHint={!selectedId} />
 
       <ProjectPanel project={selected} onClose={() => setSelectedId(null)} t={t} />
-    </>
+      {selectedId === 'about' && <AboutPanel onClose={() => setSelectedId(null)} t={t} />}
+      </>
   )
 }
